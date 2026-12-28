@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Model;
 using ModelView;
+using System.Security.Cryptography.Xml;
 
 namespace API.Controllers
 {
@@ -9,6 +10,34 @@ namespace API.Controllers
     [ApiController]
     public class ValuesController : ControllerBase
     {
+
+        [HttpPost("Login")]
+        public IActionResult Login([FromBody] PersonTbl userDto)
+        {
+            PersonTblDB s = new PersonTblDB();
+            PersonTblList list=s.SelectAll();
+
+            PersonTbl p = list.Find(x => userDto.Tel == x.Tel && userDto.Email == x.Email);
+            if (p == null)
+                return Unauthorized("User not found");
+            return Ok("Successful login");
+        }
+
+        [HttpPost("Register")]
+        public IActionResult Register([FromBody] PersonTbl userDto)
+        {
+            PersonTblDB s = new PersonTblDB();
+            PersonTblList list = s.SelectAll();
+
+            PersonTbl p = list.Find(x => userDto.Tel == x.Tel || userDto.Email == x.Email);
+            if (p != null)
+                return BadRequest("User already exits");
+            InsertAPerson(userDto);
+            return Ok("Register compleated");
+        }
+
+
+
         [HttpGet]
         public CityTblList SelectAllCities()
         {

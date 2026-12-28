@@ -112,3 +112,7 @@ DELETE {{API_HostAddress}}/api/values/DeleteAnOwnersAnimal/{{x}}
 DELETE {{API_HostAddress}}/api/values/DeleteAnOwnersAnimal/{{x}}
 
 ###
+
+GET {{API_HostAddress}}/api/values/SelectAllPersons
+
+###
